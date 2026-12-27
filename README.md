@@ -28,7 +28,7 @@ In this hands on exercise you find out why, and what it takes to stop it. You bu
 | [handout.md](handout.md) | The exercise, step by step, with commands to copy, fixes and cleanup |
 | [fernbrook_setup.yaml](fernbrook_setup.yaml) | The setup file you upload to AWS. It builds the whole demo |
 | [readiness-checklist.md](readiness-checklist.md) | Seven questions to ask about any AI agent before launch |
-| [slides.pdf](slides.pdf) | The ideas from the session, in pictures |
+| [whitepaper.pdf](whitepaper.pdf) | A reference guide to the ideas behind the exercise, with diagrams, a word list and sources. Read it after the session, or look things up in it |
 
 ## What you will learn
 
