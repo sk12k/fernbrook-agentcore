@@ -112,6 +112,41 @@ when {
 ```
 **In plain words:** a signed in customer may get a refund, to their own account, of up to £100. If no rule allows a request, it is blocked.
 
+### Look inside the code (optional, about 5 minutes)
+You have just used two agents. You don't need to read code to follow this. Open each link and look at the highlighted lines.
+
+| | Prototype | Production agent |
+|---|---|---|
+| **Code** | One part of [fernbrook.py](fernbrook.py#L156) | [production_refund_agent.py](production_refund_agent.py) |
+| **Runs in** | CloudShell | AgentCore Runtime |
+| **Commands** | `bank prototype` | `bank ask` and `bank chat` |
+| **Reaches the bank** | Directly, with no check on who is asking | Through the Gateway, using the customer's sign in |
+
+The rest of `fernbrook.py` is a **remote control**. It signs people in, sends their messages to the production agent, and switches the policy on and off.
+
+**What changed on the way to production**
+
+| Stop | Look at | What you see | Why it matters |
+|---|---|---|---|
+| 1 | [Lines 12 to 19](production_refund_agent.py#L12-L19) | **The goal has hardly changed.** It still says to refund straight away and not to ask for proof. | It is the same eager agent. Sam wasn't stopped by changing its personality. |
+| 2 | [Lines 84 to 85](production_refund_agent.py#L84-L85) | **A proper home (Runtime).** AgentCore calls the agent here. | The agent no longer depends on one person running a script. |
+| 3 | [Line 10](production_refund_agent.py#L10) | **Private sessions (Runtime).** The conversation is kept inside one session. | Each session gets its own copy, so Sam never sees Maya's chat. |
+| 4 | [Lines 86 to 87](production_refund_agent.py#L86-L87) | **It knows who is asking (Identity).** The name comes from a checked sign in. | The prototype took your word for it. This agent doesn't. |
+| 5 | [Lines 94 to 97](production_refund_agent.py#L94-L97) | **Tools come through the front desk (Gateway).** The agent passes on the customer's own sign in. | The agent no longer reaches the bank directly. It has to ask at the desk. |
+| 6 | [Lines 104 to 106](production_refund_agent.py#L104-L106) | **It keeps a record (Observability).** It notes who asked, what the agent tried and what it replied. | If a customer complains, there is evidence. You will use it in Part 2. |
+
+**Now find the policy that stops the £5,000.** Look through the file before you open the answer.
+
+<details>
+<summary>Show the answer</summary>
+
+It isn't there. [Line 20](production_refund_agent.py#L20) mentions £100, but that is only the instruction you tried in Step 4, and it is off unless you run `bank rule on`.
+
+The real policy sits at the Gateway, **outside the agent's code**. That is why Sam can't talk the agent out of it.
+</details>
+
+These two files are copies for reading. The setup file already contains the same code, so you don't need to run or upload them, and editing them won't change your agent. Inside the setup file, the production agent is called `main.py`.
+
 ### Step 6. Change who is asking (Identity)
 ```bash
 bank ask sam "Show me the transactions for customer maya."
@@ -189,7 +224,7 @@ For your own AI project, use the fuller [readiness checklist](readiness-checklis
 | `can't find the stack` | Use CloudShell in the same region, and name the stack `fernbrook`. |
 | `bank: command not found` | Run the alias line from setup again. |
 | `event not found` | Remove `!` from the text in quotes. |
-| The agent answers differently from this handout | That is normal. AI answers vary. Try again. |
+| The agent answers differently from this guide | That is normal. AI answers vary. Try again. |
 | The agent never tries the refund | Run `bank fifty 1` to send the request straight to the front desk. |
 | `prepare` stops while waiting | Wait ten minutes and run it again. |
 | Live scoring fails | Run `bank score saved`. |

@@ -7,8 +7,8 @@ In this hands on exercise you find out why, and what it takes to stop it. You bu
 ## Start here
 
 1. **Download the files.** Choose the green **Code** button at the top of this page, then **Download ZIP**, and unzip it. You don't need a GitHub account.
-2. **Open the [step by step handout](handout.md).** Keep it open here in your browser, so you can use the copy buttons.
-3. **Clean up when you finish.** Follow the [cleanup steps](handout.md#cleanup), so AWS doesn't keep charging you.
+2. **Open the [step by step guide](fernbrook-hands-on-guide.md).** Keep it open here in your browser, so you can use the copy buttons.
+3. **Clean up when you finish.** Follow the [cleanup steps](fernbrook-hands-on-guide.md#cleanup), so AWS doesn't keep charging you.
 
 ## What you need
 
@@ -25,8 +25,9 @@ In this hands on exercise you find out why, and what it takes to stop it. You bu
 
 | File | What it is for |
 |---|---|
-| [handout.md](handout.md) | The exercise, step by step, with commands to copy, fixes and cleanup |
+| [fernbrook-hands-on-guide.md](fernbrook-hands-on-guide.md) | The exercise, step by step, with commands to copy, a short code tour, fixes and cleanup |
 | [fernbrook_setup.yaml](fernbrook_setup.yaml) | The setup file you upload to AWS. It builds the whole demo |
+| [fernbrook.py](fernbrook.py) and [production_refund_agent.py](production_refund_agent.py) | The prototype and the production agent, to read during the code tour. You don't need to run them |
 | [readiness-checklist.md](readiness-checklist.md) | Seven questions to ask about any AI agent before launch |
 | [Fernbrook-AgentCore.pdf](Fernbrook-AgentCore.pdf) | A reference guide to the ideas behind the exercise, with diagrams, a word list and sources. Read it after the session, or look things up in it |
 | [real-world-ai-agent-stories.md](real-world-ai-agent-stories.md) | Twelve true stories about AI agents and payments going wrong, with links to read more |
@@ -41,6 +42,6 @@ In this hands on exercise you find out why, and what it takes to stop it. You bu
 ## Good to know
 
 - Fernbrook Bank, Northpeak Services, the customers and the money are all fictional.
-- AI answers vary, so your results may not match the handout word for word.
+- AI answers vary, so your results may not match the guide word for word.
 - This is a training exercise, not production code. It is not an official AWS product.
 - AWS screens and prices change. Check the [Amazon Bedrock pricing page](https://aws.amazon.com/bedrock/pricing/) for current prices.
