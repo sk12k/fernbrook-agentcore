@@ -39,6 +39,35 @@ In this hands on exercise you find out why, and what it takes to stop it. You bu
 
 > Prompts guide. Policies enforce. People still have to choose the right rules.
 
+## The ideas in three pictures
+
+### 1. From prototype to production
+
+![Before: Sam asks, the agent calls the refund tool and £5,000 is paid. After: the same request passes Identity, Runtime, Gateway and Policy, is stopped because it is over £100, and £0 is paid. Observability, Evaluations and a named person surround the request.](images/prototype-vs-production.png)
+
+It is the same agent and the same request. What changes is the system around it. In this exercise you use everything here except the named person, which is yours to add.
+
+### 2. Seven gaps, and what fills each one
+
+![AgentCore drawn as a bank branch. Runtime is the private meeting room, for hosting. Gateway is the front desk, for tools. Identity is the ID check, for access. Policy is the rule book, for limits. Observability is the security camera, for monitoring. Evaluations is the quality inspector, for quality. Your team is the branch manager, for human backup.](images/seven-gaps.png)
+
+If a service name feels abstract, come back to this bank branch. AgentCore fills six of the gaps. The seventh belongs to your team.
+
+### 3. What the setup file builds in AWS
+
+![Architecture. The customer signs in with Cognito. Runtime runs the agent and calls the AI model. Gateway offers three tools, Policy checks four rules, Lambda holds the bank tools and DynamoDB the refund ledger. CloudWatch stores traces and logs, and Evaluations scores the replies. One CloudFormation file builds it all.](images/aws-architecture.png)
+
+Follow the numbers to trace one refund:
+
+1. The customer signs in.
+2. The agent starts, with proof of who is asking.
+3. The agent asks the Gateway for a tool.
+4. Policy checks the request against the rules.
+5. If a rule allows it, the bank's refund tool runs. **£45 for Maya goes through. £5,000 for Sam stops at step 4.**
+6. The refund is written in the ledger.
+
+Traces and logs go to CloudWatch, where Evaluations, which is also part of AgentCore, can use them to score the replies.
+
 ## Good to know
 
 - Fernbrook Bank, Northpeak Services, the customers and the money are all fictional.
