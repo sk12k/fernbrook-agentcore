@@ -51,7 +51,19 @@ It is the same agent and the same request. What changes is the system around it.
 
 ![AgentCore drawn as a bank branch. Runtime is the private meeting room, for hosting. Gateway is the front desk, for tools. Identity is the ID check, for access. Policy is the rule book, for limits. Observability is the security camera, for monitoring. Evaluations is the quality inspector, for quality. Your team is the branch manager, for human backup.](images/seven-gaps.png)
 
-If a service name feels abstract, come back to this bank branch. AgentCore fills six of the gaps. The seventh belongs to your team.
+If a service name feels abstract, come back to this bank branch. The table shows what each gap looks like at Fernbrook, and what fills it on the way to production.
+
+| Gap | In the prototype | What fills it in production | What it does |
+|---|---|---|---|
+| **1. Hosting** <br> Can it serve everyone? | One script, started by hand on one machine | **AgentCore Runtime** | Runs the agent, with a separate session for each customer |
+| **2. Tools** <br> What can it touch? | The agent is wired straight into the bank's systems | **AgentCore Gateway** | Offers only the approved tools, through one front desk |
+| **3. Access** <br> Who is asking? | Anyone can type "I'm Maya" | **AgentCore Identity** | Works with your sign in system, so the rules know who is really asking |
+| **4. Limits** <br> How far can it go? | Sam asks for £5,000, and nothing says no | **AgentCore Policy** | Checks each request against your rules, outside the agent |
+| **5. Monitoring** <br> What did it do? | A customer complains, and there is no record | **AgentCore Observability** | Records each step, so you can follow what happened |
+| **6. Quality** <br> Is it telling the truth? | The agent could say money was sent when it wasn't | **AgentCore Evaluations** | Scores replies, so you can spot false or unhelpful ones |
+| **7. Human backup** <br> Who steps in? | Nobody is named to take over | **Your team.** No AgentCore service fills this gap | A named person takes over, approves unusual requests and can switch the agent off |
+
+**A service fills a gap only as well as you set it up.** In the exercise, the policy blocks one refund of £5,000 but allows fifty refunds of £100. Stopping that needs a daily limit in the bank's own refund system, which this demo doesn't include. In the same way, you choose the pass mark for quality, and people still check a sample.
 
 ### 3. What the setup file builds in AWS
 
