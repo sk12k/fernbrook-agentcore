@@ -45,3 +45,28 @@ In this hands on exercise you find out why, and what it takes to stop it. You bu
 - AI answers vary, so your results may not match the guide word for word.
 - This is a training exercise, not production code. It is not an official AWS product.
 - AWS screens and prices change. Check the [Amazon Bedrock pricing page](https://aws.amazon.com/bedrock/pricing/) for current prices.
+
+## What's next?
+
+These official workshops help you go further. Unlike this exercise, most of them ask you to work with some code. They can also create cloud costs, so read the setup page first and clean up afterwards.
+
+### AWS
+
+| Workshop | What you do | Time |
+|---|---|---|
+| [Getting started with Amazon Bedrock AgentCore](https://catalog.us-east-1.prod.workshops.aws/workshops/c770f35f-90a9-4e02-8985-4ef912bddb77/en-US) | Build a customer support agent and take it from prototype to production. **The natural next step after this exercise** | About 4 hours |
+| [Amazon Bedrock Workshop](https://catalog.us-east-1.prod.workshops.aws/workshops/a4bdb007-5600-4368-81c5-ff5b4154f518/en-US) | Explore the basics of Amazon Bedrock: AI models, answers from your own documents, and agents. You can pick single modules | About 3 hours, or 20 to 90 minutes a module |
+
+### Google Antigravity
+
+| Workshop | What you do | Time |
+|---|---|---|
+| [Getting Started with Google Antigravity](https://codelabs.developers.google.com/getting-started-google-antigravity) | Install Antigravity, take a tour, and let its agents build a small news app. It works on the free plan. **Start here** | Not stated |
+| [Vibecode an ADK 2.0 Ambient Agent with Antigravity and Agents CLI](https://codelabs.developers.google.com/vibecode-ambient-expense-agent) | Build an expense agent that approves small claims and sends claims of $100 or more to a person. The same idea as Fernbrook's refund limit | Not stated |
+
+### Azure AI
+
+| Workshop | What you do | Time |
+|---|---|---|
+| [Develop your first agent with Microsoft Foundry](https://microsoftlearning.github.io/mslearn-agent-quickstart/) | Build a first agent. There is also a 30 minute lab that runs in your browser, with no Azure subscription. **Start here** | About 80 minutes |
+| [Develop AI Agents in Azure](https://microsoftlearning.github.io/mslearn-ai-agents) | Eleven exercises on tools, MCP, company knowledge, workflows and teams of agents. Choose the ones you need | 30 to 60 minutes each |
